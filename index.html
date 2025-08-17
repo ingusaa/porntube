@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PornTube</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .sidebar {
+            scrollbar-width: thin;
+            scrollbar-color: #606060 transparent;
+        }
+        .sidebar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .sidebar::-webkit-scrollbar-thumb {
+            background-color: #606060;
+            border-radius: 4px;
+        }
+        .sidebar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .video-grid {
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        }
+        @media (max-width: 768px) {
+            .video-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+        @media (max-width: 640px) {
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="bg-[#0f0f0f] text-white">
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 bg-[#0f0f0f] z-50 flex items-center justify-between px-4 py-2 border-b border-[#303030]">
+        <div class="flex items-center">
+            <button class="p-2 rounded-full hover:bg-[#272727] mr-2">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+            <div class="flex items-center cursor-pointer">
+                <img src="https://cdn-icons-png.flaticon.com/128/15306/15306227.png" alt="Logo" class="h-8 mr-1">
+                <span class="font-bold text-xl">PornTube</span>
+            </div>
+        </div>
+        
+        <div class="hidden md:flex items-center flex-1 max-w-2xl mx-4">
+            <div class="flex w-full">
+                <input type="text" placeholder="Search" class="bg-[#121212] border border-[#303030] text-white px-4 py-2 rounded-l-full w-full focus:outline-none focus:border-blue-500">
+                <button class="bg-[#222222] border border-l-0 border-[#303030] px-5 rounded-r-full hover:bg-[#303030]">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+            <button class="ml-4 p-2 rounded-full hover:bg-[#272727]">
+                <i class="fas fa-microphone"></i>
+            </button>
+        </div>
+        
+        <div class="flex items-center">
+            <button class="p-2 rounded-full hover:bg-[#272727] md:hidden mr-2">
+                <i class="fas fa-search text-xl"></i>
+            </button>
+            <button class="p-2 rounded-full hover:bg-[#272727] mr-2">
+                <i class="fas fa-video text-xl"></i>
+            </button>
+            <button class="p-2 rounded-full hover:bg-[#272727] mr-2">
+                <i class="fas fa-bell text-xl"></i>
+            </button>
+            <div class="w-8 h-8 rounded-full flex items-center justify-center cursor-pointer overflow-hidden relative">
+                <img src="https://i.pinimg.com/736x/46/72/f8/4672f876389036583190d93a71aa6cb2.jpg" alt="Profile" class="w-full h-full object-cover">
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="fixed top-14 left-0 bottom-0 w-64 bg-[#0f0f0f] overflow-y-auto sidebar hidden md:block">
+        <div class="py-2">
+            <div class="px-4 py-2 rounded-lg hover:bg-[#272727] cursor-pointer flex items-center font-medium">
+                <i class="fas fa-home mr-6 text-xl"></i>
+                <span>Home</span>
+            </div>
+            <div class="px-4 py-2 rounded-lg hover:bg-[#272727] cursor-pointer flex items-center" onclick="document.getElementById('profilePopup').classList.add('hidden'); document.getElementById('registerModal').classList.remove('hidden');">
+                <i class="fas fa-compass mr-6 text-xl"></i>
+                <span>Explore</span>
+            </div>
+            <div class="px-4 py-2 rounded-lg hover:bg-[#272727] cursor-pointer flex items-center" onclick="document.getElementById('profilePopup').classList.add('hidden'); document.getElementById('registerModal').classList.remove('hidden');">
+                <i class="fas fa-play-circle mr-6 text-xl"></i>
+                <span>Shorts</span>
+            </div>
+            <div class="px-4 py-2 rounded-lg hover:bg-[#272727] cursor-pointer flex items-center" onclick="document.getElementById('profilePopup').classList.add('hidden'); document.getElementById('registerModal').classList.remove('hidden');">
+                <i class="fas fa-broadcast-tower mr-6 text-xl"></i>
+                <span>Subscriptions</span>
+            </div>
+        </div>
+        
+        <div class="border-t border-[#303030] pt-2">
+            <div class="px-4 py-2 rounded-lg hover:bg-[#272727] cursor-pointer flex items-center" onclick="document.getElementById('profilePopup').classList.add('hidden'); document.getElementById('registerModal').classList.remove('hidden');">
+                <i class="fas fa-photo-film mr-6 text-xl"></i>
+                <span>Library</span>
+            </div>
+            <div class="px-4 py-2 rounded-lg hover:bg-[#272727] cursor-pointer flex items-center" onclick="document.getElementById('profilePopup').classList.add('hidden'); document.getElementById('registerModal').classList.remove('hidden');">
+                <i class="fas fa-clock-rotate-left mr-6 text-xl"></i>
+                <span>History</span>
+            </div>
+            <div class="px-4 py-2 rounded-lg hover:bg-[#272727] cursor-pointer flex items-center" onclick="document.getElementById('profilePopup').classList.add('hidden'); document.getElementById('registerModal').classList.remove('hidden');">
+                <i class="fas fa-clock mr-6 text-xl"></i>
+                <span>Watch later</span>
+            </div>
+            <div class="px-4 py-2 rounded-lg hover:bg-[#272727] cursor-pointer flex items-center" onclick="document.getElementById('profilePopup').classList.add('hidden'); document.getElementById('registerModal').classList.remove('hidden');">
+                <i class="fas fa-thumbs-up mr-6 text-xl"></i>
+                <span>Liked videos</span>
+            </div>
+        </div>
+        
+        <div class="border-t border-[#303030] pt-2">
+            <h3 class="px-4 py-2 font-medium">SUBSCRIPTIONS</h3>
+            <div class="px-4 py-2 rounded-lg hover:bg-[#272727] cursor-pointer flex items-center">
+                <img src="https://i.postimg.cc/nzD0chGs/8433-B6-CC-D796-42-E4-8-FB0-3-AD898-B134-CF.jpg" class="w-6 h-6 rounded-full object-cover mr-6">
+                <span>BRAZZERS</span>
+            </div>
+            <div class="px-4 py-2 rounded-lg hover:bg-[#272727] cursor-pointer flex items-center">
+                <img src="https://image.winudf.com/v2/image1/Y29tLnRoZWJhbmduYW5nbG9fc2NyZWVuXzBfMTYyMjgxNTA0OV8wMzc/screen-0.jpg?fakeurl=1&type=.jpg" class="w-6 h-6 rounded-full object-cover mr-6">
+                <span>GANGBROS</span>
+            </div>
+            <div class="px-4 py-2 rounded-lg hover:bg-[#272727] cursor-pointer flex items-center">
+                <img src="https://ih1.redbubble.net/image.5188120732.1240/bg,f8f8f8-flat,750x,075,f-pad,750x1000,f8f8f8.jpg" class="w-6 h-6 rounded-full object-cover mr-6">
+                <span>REALITY KINGS</span>
+            </div>
+            <div class="px-4 py-2 rounded-lg hover:bg-[#272727] cursor-pointer flex items-center">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwEAqDpsBZwS4iJmaSi8M_EzFShb5M8V998Q&s" class="w-6 h-6 rounded-full object-cover mr-6">
+                <span>ADULT TIME</span>
+            </div>
+            <div class="px-4 py-2 rounded-lg hover:bg-[#272727] cursor-pointer flex items-center">
+                <img src="https://i1.sndcdn.com/artworks-000532864008-8g643h-t500x500.jpg" class="w-6 h-6 rounded-full object-cover mr-6">
+                <span>TEAM SKEET</span>
+            </div>
+            <div class="px-4 py-2 text-gray-400 text-sm">
+                +34 more
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="mt-14 ml-0 md:ml-64 p-4">
+        <!-- Categories -->
+        <div class="flex overflow-x-auto pb-2 mb-4 scrollbar-hide">
+            <div class="flex space-x-2">
+                <button class="px-3 py-1 bg-[#272727] rounded-full whitespace-nowrap">All</button>
+                <button class="px-3 py-1 bg-[#272727] rounded-full whitespace-nowrap">Anal</button>
+                <button class="px-3 py-1 bg-[#272727] rounded-full whitespace-nowrap">Hardcore</button>
+                <button class="px-3 py-1 bg-[#272727] rounded-full whitespace-nowrap">Painful</button>
+                <button class="px-3 py-1 bg-[#272727] rounded-full whitespace-nowrap">Gang bang</button>
+                <button class="px-3 py-1 bg-[#272727] rounded-full whitespace-nowrap">Blowjob</button>
+                <button class="px-3 py-1 bg-[#272727] rounded-full whitespace-nowrap">Bdsm</button>
+                <button class="px-3 py-1 bg-[#272727] rounded-full whitespace-nowrap">Ebony</button>
+                <button class="px-3 py-1 bg-[#272727] rounded-full whitespace-nowrap">Creampie</button>
+                <button class="px-3 py-1 bg-[#272727] rounded-full whitespace-nowrap">Goth</button>
+                <button class="px-3 py-1 bg-[#272727] rounded-full whitespace-nowrap">Milf</button>
+                <button class="px-3 py-1 bg-[#272727] rounded-full whitespace-nowrap">Skirt</button>
+                <button class="px-3 py-1 bg-[#272727] rounded-full whitespace-nowrap">Gay</button>
+                <button class="px-3 py-1 bg-[#272727] rounded-full whitespace-nowrap">Trans</button>
+            </div>
+        </div>
+        
+        <!-- Videos Grid -->
+        <div class="video-grid grid gap-4">
+            <!-- Video Card 1 -->
+            <div class="video-card cursor-pointer">
+                <div class="relative w-full aspect-video rounded-xl overflow-hidden">
+                    <img src="https://brazz-new.com/poster_thumb/3939821/s.jpg" alt="Video thumbnail" class="w-full h-full object-cover">
+                </div>
+                <div class="flex mt-3">
+                    <img src="https://i.postimg.cc/nzD0chGs/8433-B6-CC-D796-42-E4-8-FB0-3-AD898-B134-CF.jpg" class="w-9 h-9 rounded-full object-cover mr-3">
+                    <div>
+                        <h3 class="font-medium line-clamp-2">Massaging The MILF</h3>
+                        <p class="text-gray-400 text-sm mt-1">Brazzers • 1.2B views • 2 months ago</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Video Card 2 -->
+            <div class="video-card cursor-pointer">
+                <div class="relative w-full aspect-video rounded-xl overflow-hidden">
+                    <img src="https://brazz-new.com/poster_thumb/10229321/s.jpg" alt="Video thumbnail" class="w-full h-full object-cover">
+                </div>
+                <div class="flex mt-3">
+                    <img src="https://i.postimg.cc/nzD0chGs/8433-B6-CC-D796-42-E4-8-FB0-3-AD898-B134-CF.jpg" class="w-9 h-9 rounded-full object-cover mr-3">
+                    <div>
+                        <h3 class="font-medium line-clamp-2">Clean Fucks! The Best Of ZZ Maids</h3>
+                        <p class="text-gray-400 text-sm mt-1">Brazzers • 1.6B views • 10 months ago</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Video Card 3 -->
+            <div class="video-card cursor-pointer">
+                <div class="relative w-full aspect-video rounded-xl overflow-hidden">
+                    <img src="https://brazz-new.com/poster_thumb/4393541/s.jpg" alt="Video thumbnail" class="w-full h-full object-cover">
+                </div>
+                <div class="flex mt-3">
+                    <img src="https://i.postimg.cc/nzD0chGs/8433-B6-CC-D796-42-E4-8-FB0-3-AD898-B134-CF.jpg" class="w-9 h-9 rounded-full object-cover mr-3">
+                    <div>
+                        <h3 class="font-medium line-clamp-2">Julie's Seductive Yoga</h3>
+                        <p class="text-gray-400 text-sm mt-1">Brazzers • 1.8B views • 6 months ago</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Video Card 4 -->
+            <div class="video-card cursor-pointer">
+                <div class="relative w-full aspect-video rounded-xl overflow-hidden">
+                    <img src="https://cdn-images.r1.cdn.pornpros.com/content/videos/0/e/2/0e2cecbe-cd5b-3278-8a12-3c8744595d86/sample_01_475x268.jpg?imgw=475&imgh=268" alt="Video thumbnail" class="w-full h-full object-cover">
+                </div>
+                <div class="flex mt-3">
+                    <img src="https://pbs.twimg.com/profile_images/1331778764334800896/i-xfY1kS_400x400.jpg" class="w-9 h-9 rounded-full object-cover mr-3">
+                    <div>
+                        <h3 class="font-medium line-clamp-2">Redheaded Play Date</h3>
+                        <p class="text-gray-400 text-sm mt-1">Tiny4K • 1.7B views • 6 months ago</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Video Card 5 -->
+            <div class="video-card cursor-pointer">
+                <div class="relative w-full aspect-video rounded-xl overflow-hidden">
+                    <img src="https://cdn-images.r1.cdn.pornpros.com/content/videos/5/7/5/5757f880-ad67-3515-90cc-6b9594f6c15b/sample_01_475x268.jpg?imgw=475&imgh=268" alt="Video thumbnail" class="w-full h-full object-cover">
+                </div>
+                <div class="flex mt-3">
+                    <img src="https://pbs.twimg.com/profile_images/1331778764334800896/i-xfY1kS_400x400.jpg" class="w-9 h-9 rounded-full object-cover mr-3">
+                    <div>
+                        <h3 class="font-medium line-clamp-2">Three For Christmas</h3>
+                        <p class="text-gray-400 text-sm mt-1">Tiny4K • 743.3K views • 8 days ago</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Video Card 6 -->
+            <div class="video-card cursor-pointer">
+                <div class="relative w-full aspect-video rounded-xl overflow-hidden">
+                    <img src="https://cdn-images.r1.cdn.pornpros.com/content/videos/2/3/7/23778797-9d9a-3cb1-8880-3a07f22bdd02/sample_01_475x268.jpg?imgw=475&imgh=268" alt="Video thumbnail" class="w-full h-full object-cover">
+                </div>
+                <div class="flex mt-3">
+                    <img src="https://pbs.twimg.com/profile_images/1331778764334800896/i-xfY1kS_400x400.jpg" class="w-9 h-9 rounded-full object-cover mr-3">
+                    <div>
+                        <h3 class="font-medium line-clamp-2">Bouncing Spinner Tush</h3>
+                        <p class="text-gray-400 text-sm mt-1">Tiny4K • 28M views • 3 months ago</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Video Card 7 -->
+            <div class="video-card cursor-pointer">
+                <div class="relative w-full aspect-video rounded-xl overflow-hidden">
+                    <img src="https://www.hdteen.porn/contents/videos_screenshots/3000/3293/preview.mp4.jpg" alt="Video thumbnail" class="w-full h-full object-cover">
+                </div>
+                <div class="flex mt-3">
+                    <img src="https://i.postimg.cc/nzD0chGs/8433-B6-CC-D796-42-E4-8-FB0-3-AD898-B134-CF.jpg" class="w-9 h-9 rounded-full object-cover mr-3">
+                    <div>
+                        <h3 class="font-medium line-clamp-2">Soaking Up The Sun</h3>
+                        <p class="text-gray-400 text-sm mt-1">Brazzers • 125M views • 1 year ago</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Video Card 8 -->
+            <div class="video-card cursor-pointer">
+                <div class="relative w-full aspect-video rounded-xl overflow-hidden">
+                    <img src="https://brazz-new.com/poster_thumb/3798941/s.jpg" alt="Video thumbnail" class="w-full h-full object-cover">
+                </div>
+                <div class="flex mt-3">
+                    <img src="https://i.postimg.cc/nzD0chGs/8433-B6-CC-D796-42-E4-8-FB0-3-AD898-B134-CF.jpg" class="w-9 h-9 rounded-full object-cover mr-3">
+                    <div>
+                        <h3 class="font-medium line-clamp-2">She cum every 5 minutes</h3>
+                        <p class="text-gray-400 text-sm mt-1">Brazzers • 1.2B views • 2 months ago</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <div class="fixed bottom-0 left-0 right-0 bg-[#212121] flex justify-around py-3 md:hidden">
+        <button class="flex flex-col items-center">
+            <i class="fas fa-home text-xl"></i>
+            <span class="text-xs mt-1">Home</span>
+        </button>
+        <button class="flex flex-col items-center">
+            <i class="fas fa-compass text-xl"></i>
+            <span class="text-xs mt-1">Explore</span>
+        </button>
+        <button class="flex flex-col items-center">
+            <i class="fas fa-play-circle text-xl"></i>
+            <span class="text-xs mt-1">Shorts</span>
+        </button>
+        <button class="flex flex-col items-center">
+            <i class="fas fa-photo-film text-xl"></i>
+            <span class="text-xs mt-1">Library</span>
+        </button>
+    </div>
+
+    <!-- Profile Popup -->
+    <!-- Login Modal -->
+    <div id="loginModal" class="hidden fixed inset-0 bg-black bg-opacity-70 z-50 flex items-center justify-center">
+        <div class="bg-[#282828] rounded-lg w-96 p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-bold">Login</h2>
+                <button id="closeLoginModal" class="text-gray-400 hover:text-white">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="loginError" class="hidden bg-red-900 text-white p-3 rounded mb-4 text-sm">
+                User not found
+            </div>
+            <div class="mb-4">
+                <label class="block text-gray-400 text-sm mb-2">Username</label>
+                <input type="text" id="username" class="w-full bg-[#404040] text-white px-4 py-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <div class="mb-6">
+                <label class="block text-gray-400 text-sm mb-2">Password</label>
+                <input type="password" id="password" class="w-full bg-[#404040] text-white px-4 py-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <button id="submitLogin" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded font-medium">
+                Login
+            </button>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="hidden fixed inset-0 bg-black bg-opacity-70 z-50 flex items-center justify-center">
+        <div class="bg-[#282828] rounded-lg w-96 p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-bold">Register</h2>
+                <button id="closeRegisterModal" class="text-gray-400 hover:text-white">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="registerError" class="hidden bg-red-900 text-white p-3 rounded mb-4 text-sm">
+                Registration error
+            </div>
+            <div class="mb-4">
+                <label class="block text-gray-400 text-sm mb-2">Username</label>
+                <input type="text" id="registerUsername" class="w-full bg-[#404040] text-white px-4 py-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <div class="mb-4">
+                <label class="block text-gray-400 text-sm mb-2">Email</label>
+                <input type="email" id="registerEmail" class="w-full bg-[#404040] text-white px-4 py-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <div class="mb-6">
+                <label class="block text-gray-400 text-sm mb-2">Password</label>
+                <input type="password" id="registerPassword" class="w-full bg-[#404040] text-white px-4 py-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <button id="submitRegister" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded font-medium">
+                Register
+            </button>
+        </div>
+    </div>
+    <div id="profilePopup" class="hidden absolute right-4 top-16 bg-[#282828] rounded-lg shadow-lg w-64 z-50">
+        <div class="p-4 border-b border-[#404040]">
+            <div class="flex items-center">
+                <img src="https://i.pinimg.com/736x/46/72/f8/4672f876389036583190d93a71aa6cb2.jpg" alt="Profile" class="w-10 h-10 rounded-full mr-3">
+                <div>
+                    <p class="font-medium">Guest User</p>
+                    <p class="text-gray-400 text-sm">@guest</p>
+                </div>
+            </div>
+        </div>
+        <div class="p-2">
+            <button class="w-full text-left px-4 py-2 hover:bg-[#3d3d3d] rounded-lg">
+                <i class="fas fa-user mr-3"></i> Login
+            </button>
+            <button class="w-full text-left px-4 py-2 hover:bg-[#3d3d3d] rounded-lg">
+                <i class="fas fa-user-plus mr-3"></i> Register
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Toggle sidebar on mobile
+        document.querySelector('.fa-bars').addEventListener('click', function() {
+            const sidebar = document.querySelector('aside');
+            sidebar.classList.toggle('hidden');
+        });
+
+        // Video card click handler - show register popup
+        document.querySelectorAll('.video-card').forEach(card => {
+            card.addEventListener('click', function() {
+                document.getElementById('profilePopup').classList.add('hidden');
+                document.getElementById('registerModal').classList.remove('hidden');
+            });
+        });
+
+        // Profile popup functionality
+        document.querySelector('.overflow-hidden').addEventListener('click', function(e) {
+            e.stopPropagation();
+            const popup = document.getElementById('profilePopup');
+            popup.classList.toggle('hidden');
+        });
+
+        // Login button click handler
+        document.querySelector('.fa-user').closest('button').addEventListener('click', function() {
+            document.getElementById('profilePopup').classList.add('hidden');
+            document.getElementById('loginModal').classList.remove('hidden');
+        });
+
+        // Register button click handler
+        document.querySelector('.fa-user-plus').closest('button').addEventListener('click', function() {
+            document.getElementById('profilePopup').classList.add('hidden');
+            document.getElementById('registerModal').classList.remove('hidden');
+        });
+
+        // Close login modal
+        document.getElementById('closeLoginModal').addEventListener('click', function() {
+            document.getElementById('loginModal').classList.add('hidden');
+        });
+
+        // Close register modal
+        document.getElementById('closeRegisterModal').addEventListener('click', function() {
+            document.getElementById('registerModal').classList.add('hidden');
+        });
+
+        // Submit login form
+        document.getElementById('submitLogin').addEventListener('click', function() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            // Always show error for demo purposes
+            document.getElementById('loginError').classList.remove('hidden');
+            
+            // Clear fields
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+        });
+
+        // Submit register form
+        document.getElementById('submitRegister').addEventListener('click', function() {
+            const username = document.getElementById('registerUsername').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            
+            // Redirect to Stripe payment page
+            window.location.href = 'https://buy.stripe.com/fZu5kD51y8gSfFr3rbafS09';
+            
+            // Clear fields
+            document.getElementById('registerUsername').value = '';
+            document.getElementById('registerEmail').value = '';
+            document.getElementById('registerPassword').value = '';
+        });
+
+        // Close popup when clicking elsewhere
+        document.addEventListener('click', function() {
+            document.getElementById('profilePopup').classList.add('hidden');
+        });
+
+        // Mobile search functionality
+        document.querySelector('.fa-search').addEventListener('click', function() {
+            const searchInput = document.createElement('input');
+            searchInput.type = 'text';
+            searchInput.placeholder = 'Search YouTube';
+            searchInput.className = 'bg-[#121212] text-white px-4 py-2 rounded-full w-full';
+            
+            const searchContainer = document.createElement('div');
+            searchContainer.className = 'fixed top-14 left-0 right-0 bg-[#0f0f0f] p-4 z-40';
+            searchContainer.appendChild(searchInput);
+            
+            document.body.appendChild(searchContainer);
+            searchInput.focus();
+            
+            searchInput.addEventListener('blur', function() {
+                searchContainer.remove();
+            });
+        });
+    </script>
+</body>
+</html>
